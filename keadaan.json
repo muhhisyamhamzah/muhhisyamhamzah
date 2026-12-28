@@ -1,7 +1,11 @@
 {
   "nomor": 0,
-  "huruf": [],
-  "tamu": [],
-  "terakhir": null,
+  "huruf": [
+    "A"
+  ],
+  "tamu": [
+    "muhhisyamhamzah"
+  ],
+  "terakhir": "A",
   "selesai": null
 }
