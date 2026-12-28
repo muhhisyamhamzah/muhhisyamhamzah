@@ -1,0 +1,45 @@
+name: Tebak kata
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tebak-kata
+  cancel-in-progress: false
+
+jobs:
+  tebak:
+    if: startsWith(github.event.issue.title, 'tebak ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NOMOR: ${{ github.event.issue.number }}
+      # Judul datang dari pengunjung: hanya dibaca lewat variabel, tidak pernah dijalankan.
+      JUDUL: ${{ github.event.issue.title }}
+      PEMAIN: ${{ github.event.issue.user.login }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: permainan
+          path: papan
+      - name: Jalankan tebakan
+        run: |
+          HURUF="${JUDUL#tebak }" python3 permainan/main.py tebak papan > pesan.txt
+          cat pesan.txt
+      - name: Simpan papan
+        working-directory: papan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add keadaan.json papan.svg
+          git diff --cached --quiet || { git commit -qm "Tebakan #$NOMOR" && git push -q; }
+      - name: Balas dan tutup
+        run: gh issue close "$NOMOR" --comment "$(cat pesan.txt) Kembali ke https://github.com/${GH_REPO%%/*}"
