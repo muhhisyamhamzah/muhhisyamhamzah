@@ -173,20 +173,60 @@ const ADEGAN = {
   } },
 };
 
+// Tombol 3D dengan latar tembus pandang; tiap tombol ditekan bergiliran.
+const tombol = (tulisan, warna, urut) => ({ w: 400, h: 150, latar: null, lantai: -9, buat(sc, cam) {
+  const alas = kotak(5.3, 1.5, 0.7, W.malam, 0, -0.16, -0.35, 0.3), g = kumpul(kotak(5.1, 1.34, 0.7, warna, 0, 0, 0, 0.3));
+  const h = huruf(tulisan, tulisan === 'CV' ? 0.66 : 0.72, 3.9, 0.14, W.malam); h.position.z = 0.42; g.add(h); sc.add(alas, g);
+  cam.position.set(0, 0.9, 5.05); cam.lookAt(0, -0.02, 0);
+  return (t) => {
+    const p = (((t - urut * 0.35) % 4) + 4) % 4, tekan = Math.sin(jepit(p / 0.45) * Math.PI), putar = halus((p - 0.45) / 0.9);
+    g.position.z = 0.2 - tekan * 0.35; g.rotation.x = putar * TAU; g.position.y = Math.sin(jepit((p - 0.45) / 0.9) * Math.PI) * 0.12;
+    g.scale.setScalar(1 - Math.sin(jepit((p - 0.45) / 0.9) * Math.PI) * 0.22); g.rotation.y = Math.sin(t / 4 * TAU) * 0.1;
+  };
+} });
+ADEGAN['tombol-portofolio'] = tombol('Portofolio', W.kuning, 0);
+ADEGAN['tombol-cv'] = tombol('CV', W.merahmuda, 1);
+ADEGAN['tombol-linkedin'] = tombol('LinkedIn', W.biru, 2);
+ADEGAN['tombol-email'] = tombol('Email', W.jingga, 3);
+
+ADEGAN.surat = { w: 1200, h: 440, latar: W.malam, buat(sc, cam) {
+  const kata = kumpul(); [['AYO', W.kuning, 1.12], ['NGOBROL', W.merahmuda, -0.22]].forEach(([k, w, y]) => {
+    let x = 0; [...k].forEach((c, i) => { const h = huruf(c, 0.98, 1.1, 0.34, w); h.geometry.computeBoundingBox(); const b = h.geometry.boundingBox, l = (b.max.x - b.min.x) * h.scale.x; const g = kumpul(h); g.position.set(x + l / 2, y, 0); g.userData = { y, i: i + (y < 0 ? 3 : 0) }; x += l + 0.1; kata.add(g); });
+  }); kata.position.set(-5.6, 0.1, 0); sc.add(kata);
+  const kp = new THREE.Shape(); kp.moveTo(-0.85, -0.75); kp.lineTo(0.85, -0.75); kp.lineTo(0.85, 0.2); kp.absarc(0, 0.2, 0.85, 0, Math.PI); kp.closePath();
+  const badan = pahat(kp, 2.3, W.merah, 0.06); badan.rotation.y = -Math.PI / 2;
+  const mulut = pahat(kp, 0.05, W.malam, 0); mulut.scale.set(0.84, 0.84, 1); mulut.rotation.y = -Math.PI / 2; mulut.position.x = -1.21;
+  const tiang = kotak(0.36, 1.7, 0.36, W.jingga, 0, -1.45, 0, 0.06), bendera = kumpul(kotak(0.13, 1.0, 0.1, W.kuning, 0, 0.5, 0, 0.04), kotak(0.55, 0.36, 0.1, W.kuning, 0.22, 0.86, 0, 0.04)); bendera.position.set(0.35, 0.05, 0.98);
+  const kotakSurat = kumpul(badan, mulut, tiang, bendera); kotakSurat.position.set(4.35, 0.75, 0); kotakSurat.rotation.y = 0.5; sc.add(kotakSurat);
+  const amplop = [0, 1, 2].map((i) => { const l = new THREE.Shape([[-.56, .36], [0, -.08], [.56, .36]].map(([x, y]) => new THREE.Vector2(x, y))); const f = pahat(l, 0.03, ['#ffd84d', '#4cc2ff', '#ff8fc7'][i], 0.01); f.position.set(0, 0.13, 0.07); const g = kumpul(kotak(1.16, 0.76, 0.1, W.putih, 0, 0, 0, 0.04), f, bola(0.09, W.merah, 0, -0.06, 0.1)); sc.add(g); return g; });
+  return (t) => {
+    kata.children.forEach((g) => { const p = (t / 4 - g.userData.i * 0.055 + 1) % 1, l = Math.sin(jepit(p / 0.2) * Math.PI); g.position.y = g.userData.y + l * 0.35; g.rotation.y = halus(p / 0.24) * TAU; });
+    amplop.forEach((g, i) => { const p = (t / 4 + i / 3) % 1, u = halus(p / 0.86); g.position.set(0.95 + u * 2.4, 0.15 + Math.sin(u * Math.PI) * 1.75 + u * 0.7, 1.3 - u * 1.15 ); g.rotation.set(0, u * TAU, 0.35 - u * 0.5); g.scale.setScalar(Math.max(0.01, pegas(p / 0.14) * (1 - halus((p - 0.74) / 0.12)) * 0.92)); });
+    const q = (t / 4 * 3) % 1; bendera.rotation.z = -1.35 * (1 - pegas((q - 0.55) / 0.3)) * (q > 0.55 ? 1 : halus(q / 0.4)); const d = Math.sin(jepit((q - 0.5) / 0.3) * Math.PI) * 0.06; kotakSurat.scale.set(1 + d, 1 - d, 1 + d);
+    cam.position.set(Math.sin(t / 4 * TAU) * 0.7, 2.2, 11.6); cam.lookAt(0, 0.55, 0);
+  };
+} };
+
+ADEGAN.avatar = { w: 1000, h: 1000, T: 1, fps: 1, latar: W.ungu, lantai: -1.12, buat(sc, cam) {
+  const g = kumpul(kotak(2, 2, 2, '#fff6e6', 0, 0, 0, 0.24));
+  [[0, 0, W.kuning, 'H'], [0, Math.PI / 2, W.merah, 'M'], [-Math.PI / 2, 0, W.biru, '']].forEach(([rx, ry, w, k]) => { const s = kumpul(kotak(1.68, 1.68, 0.08, w, 0, 0, 0.99, 0.04)); if (k) { const h = huruf(k, 1.24, 1.32, 0.2, W.malam); h.position.z = 1.1; s.add(h); } s.rotation.set(rx, ry, 0); g.add(s); });
+  g.rotation.y = -0.5; sc.add(g); cam.position.set(0, 3.2, 8.2); cam.lookAt(0, -0.02, 0); return () => {};
+} };
+
 window.siapkan = (nama) => {
   const a = { w: 720, h: 460, T: 4, fps: 18, ...ADEGAN[nama] };
   document.querySelector('canvas')?.remove();
-  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(a.w, a.h); document.body.append(r.domElement);
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(a.w, a.h); document.body.append(r.domElement);
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NoToneMapping;
-  const sc = new THREE.Scene(); sc.background = new THREE.Color(a.latar);
+  const sc = new THREE.Scene(); if (a.latar) sc.background = new THREE.Color(a.latar);
   sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.55;
   const cam = new THREE.PerspectiveCamera(28, a.w / a.h, 0.1, 80); cam.position.set(0, 2.1, 9.9); cam.lookAt(0, 0.72, 0);
   const matahari = new THREE.DirectionalLight('#fff', 2.6); matahari.position.set(-4.5, 9, 7); matahari.castShadow = true; matahari.shadow.mapSize.set(2048, 2048); matahari.shadow.radius = 7; matahari.shadow.normalBias = 0.03;
   Object.assign(matahari.shadow.camera, { left: -10, right: 10, top: 8, bottom: -6 }); sc.add(matahari);
   // lantai hanya menangkap bayangan supaya warna latar tetap rata
-  const lantai = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.26 })); lantai.rotation.x = -Math.PI / 2; lantai.position.y = nama === 'hero' ? -0.88 : -1.1; lantai.receiveShadow = true; sc.add(lantai);
+  const lantai = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.26 })); lantai.rotation.x = -Math.PI / 2; lantai.position.y = a.lantai ?? (nama === 'hero' ? -0.88 : -1.1); lantai.receiveShadow = true; sc.add(lantai);
   const gerak = a.buat(sc, cam);
-  window.bingkai = (i) => { gerak(i / a.fps, { matahari }); r.render(sc, cam); return r.domElement.toDataURL('image/jpeg', 0.95); };
+  window.bingkai = (i) => { gerak(i / a.fps, { matahari }); r.render(sc, cam); return r.domElement.toDataURL(a.latar && nama !== 'avatar' ? 'image/jpeg' : 'image/png', 0.95); };
   return { jumlah: a.T * a.fps, fps: a.fps };
 };
 window.siap = true;

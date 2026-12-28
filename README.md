@@ -7,7 +7,12 @@
 
 Halo, saya Hisyam. Saya membuat aplikasi web, dari ngobrol dengan pemakainya sampai aplikasinya jalan di server. Sekarang saya siap bekerja penuh waktu.
 
-**[Portofolio](https://hisyamhamzah.vercel.app/)** &nbsp; **[CV](https://hisyamhamzah.vercel.app/CV-Muh-Hisyam-Hamzah.pdf)** &nbsp; **[LinkedIn](https://www.linkedin.com/in/muh-hisyam-hamzah-97a90a292/)** &nbsp; **[Email](mailto:hisymhamzah27@gmail.com)**
+<p>
+<a href="https://hisyamhamzah.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/tombol-portofolio-diam.webp"><img src="assets/3d/tombol-portofolio.webp" width="150" alt="Portofolio"></picture></a>
+<a href="https://hisyamhamzah.vercel.app/CV-Muh-Hisyam-Hamzah.pdf"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/tombol-cv-diam.webp"><img src="assets/3d/tombol-cv.webp" width="150" alt="CV"></picture></a>
+<a href="https://www.linkedin.com/in/muh-hisyam-hamzah-97a90a292/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/tombol-linkedin-diam.webp"><img src="assets/3d/tombol-linkedin.webp" width="150" alt="LinkedIn"></picture></a>
+<a href="mailto:hisymhamzah27@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/tombol-email-diam.webp"><img src="assets/3d/tombol-email.webp" width="150" alt="Email"></picture></a>
+</p>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/terminal-hp.svg">
@@ -114,6 +119,8 @@ Python, Ultralytics YOLO
 
 <br clear="all">
 
+**[Lihat tampilan dan alur tiap proyek di portofolio saya](https://hisyamhamzah.vercel.app/#proyek)**
+
 <sub>Contract Management dan Sistem Monitoring Petugas milik Badan Bank Tanah, saya kerjakan selama magang.</sub>
 
 ## Perjalanan
@@ -132,3 +139,27 @@ Python, Ultralytics YOLO
 **Nararumi**, Etsy<br>Desainer kaos lepas, 2023 sampai Desember 2025
 
 <br clear="all">
+
+<a href="mailto:hisymhamzah27@gmail.com">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/surat-diam.webp">
+  <img src="assets/3d/surat.webp" width="100%" alt="Ayo ngobrol. Animasi 3D: amplop beterbangan masuk ke kotak surat. Klik untuk mengirim email.">
+</picture>
+</a>
+
+<details>
+<summary><b>Read in English</b></summary>
+
+<br>
+
+Hi, I'm Hisyam, a fullstack developer in Jakarta, Indonesia. I build web apps end to end, from talking with the people who will use them to running them on a server. I'm available for full-time work.
+
+- **Contract Management** replaced an Excel tracker at Badan Bank Tanah. It works out each contract's status, sends reminders 3, 2, and 1 months before expiry, and records who changed what.
+- **Staff Monitoring** handles daily logs, issue reports, and overtime. Proof photos must be taken live with the camera.
+- **PLN token automation** reads requests from Google Sheets, fetches electricity meter tokens, and sends them to a WhatsApp group.
+- **[Kopi Lereng WhatsApp bot](https://github.com/muhhisyamhamzah/wa-bot-demo)** is a demo ordering bot in Node.js with no dependencies and 107 tests.
+- **Thesis:** YOLOv8s versus YOLOv10s for detecting facial expressions under 23 image conditions.
+
+I built the first two during my internship. They belong to Badan Bank Tanah.
+
+</details>
