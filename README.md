@@ -94,15 +94,15 @@ Python, Playwright, Google Sheets API
 <br clear="all">
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/kopi-diam.webp">
-  <img src="assets/3d/kopi.webp" align="left" width="400" alt="Animasi 3D: secangkir kopi beruap dengan balon percakapan">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/jelantah-diam.webp">
+  <img src="assets/3d/jelantah.webp" align="left" width="400" alt="Animasi 3D: tetes minyak melompat dari jeriken, pesawat berputar di atasnya, lalu balon bertuliskan Rp">
 </picture>
 
-### [Bot WhatsApp Kopi Lereng](https://github.com/muhhisyamhamzah/wa-bot-demo)
+### [Bot WhatsApp Habis Goreng](https://github.com/muhhisyamhamzah/wa-bot-demo)
 
-Demo untuk toko kopi fiktif. Pembeli memesan lewat tombol dan disapa dengan namanya saat kembali. Bisa dicoba di terminal tanpa akun Meta.
+Demo jemput minyak jelantah untuk usaha fiktif. Warga memilih jenis minyak dan jumlah liternya lewat tombol, lalu langsung tahu berapa rupiah yang diterima. Bisa dicoba di terminal tanpa akun Meta.
 
-Node.js tanpa dependency, 107 tes
+Node.js tanpa dependency, 108 tes
 
 <br clear="all">
 
@@ -157,7 +157,7 @@ Hi, I'm Hisyam, a fullstack developer in Jakarta, Indonesia. I build web apps en
 - **Contract Management** replaced an Excel tracker at Badan Bank Tanah. It works out each contract's status, sends reminders 3, 2, and 1 months before expiry, and records who changed what.
 - **Staff Monitoring** handles daily logs, issue reports, and overtime. Proof photos must be taken live with the camera.
 - **PLN token automation** reads requests from Google Sheets, fetches electricity meter tokens, and sends them to a WhatsApp group.
-- **[Kopi Lereng WhatsApp bot](https://github.com/muhhisyamhamzah/wa-bot-demo)** is a demo ordering bot in Node.js with no dependencies and 107 tests.
+- **[Habis Goreng WhatsApp bot](https://github.com/muhhisyamhamzah/wa-bot-demo)** is a demo for a fictional used cooking oil pickup service. People book a pickup by button and see what they will be paid. Node.js, no dependencies, 108 tests.
 - **Thesis:** YOLOv8s versus YOLOv10s for detecting facial expressions under 23 image conditions.
 
 I built the first two during my internship. They belong to Badan Bank Tanah.

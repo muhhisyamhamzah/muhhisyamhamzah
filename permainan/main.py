@@ -19,7 +19,7 @@ KATA = [("REACT", "Alat untuk membuat tampilan web"), ("KONTRAK", "Dulu direkap 
         ("TOKEN", "Dikirim otomatis ke grup WhatsApp"), ("KAMERA", "Bukti kerja wajib diambil dari sini"),
         ("EKSPRESI", "Senang, netral, atau negatif"), ("DOCKER", "Membungkus aplikasi"),
         ("LEMBUR", "Dicatat setelah jam kerja"), ("POSTGRES", "Tempat data disimpan"),
-        ("KOPI", "Dijual oleh bot WhatsApp saya"), ("MAKASSAR", "Kota tempat magang pertama saya")]
+        ("JELANTAH", "Dijemput lewat bot WhatsApp saya"), ("MAKASSAR", "Kota tempat magang pertama saya")]
 NYAWA = 6
 MALAM, KREM = "#1d1850", "#fff6e6"
 WARNA = ["#ff4d6d", "#ff9f1c", "#ffd84d", "#4cc2ff", "#8f6bff", "#ff8fc7"]

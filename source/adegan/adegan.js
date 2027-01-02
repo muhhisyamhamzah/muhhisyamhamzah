@@ -124,19 +124,25 @@ const ADEGAN = {
       pesan.scale.setScalar(Math.max(0.01, naikTurun(t, 2, 2.6, 3.6, 3.95))); cc.scale.setScalar(Math.max(0.01, pegas((t - 2.4) / 0.4))); c2.scale.setScalar(Math.max(0.01, pegas((t - 2.65) / 0.4)));
     };
   } },
-  kopi: { latar: W.jingga, buat(sc) {
-    const g = kumpul(tabung(1.08, 0.86, 1.75, W.putih), tabung(1.1, 1.075, 0.16, W.putih, 0, 0.86, 0), tabung(0.97, 0.97, 0.05, '#5a2c16', 0, 0.93, 0), kotak(1.0, 0.1, 0.1, W.merah, 0, 0, 0, 0.04));
-    g.children[3].visible = false; const kuping = jala(new THREE.TorusGeometry(0.46, 0.15, 20, 48), W.putih, -1.12, 0.05, 0); g.add(kuping);
-    const pita = tabung(1.03, 0.95, 0.62, W.merah, 0, 0, 0); g.add(pita); const k = huruf('K', 0.42, 0.5, 0.1, W.putih); k.position.set(0, 0, 1.0); g.add(k);
-    const piring = tabung(1.65, 1.35, 0.17, W.ungu, 0, -0.98, 0); g.add(piring); g.position.set(-0.75, 0.12, 0); sc.add(g);
-    const asap = [...Array(7)].map((_, i) => { const b = bola(0.2, new THREE.MeshStandardMaterial({ color: '#fff', roughness: 0.9, transparent: true })); b.castShadow = false; sc.add(b); return b; });
-    const a = kumpul(balon(1.75, 1.0, W.biru)), titik = [-0.42, 0, 0.42].map((x) => { const b = bola(0.13, W.putih, x, 0, 0.2); a.add(b); return b; }); a.position.set(1.55, 1.75, 0.3); sc.add(a);
-    const b2 = kumpul(balon(1.35, 0.8, W.malam)), hati = huruf('OK', 0.42, 0.8, 0.1, W.kuning); hati.position.set(0, 0, 0.2); b2.add(hati); b2.position.set(1.95, 0.35, 0.7); sc.add(b2);
+  jelantah: { latar: W.jingga, buat(sc) {
+    // Jeriken berisi jelantah, tetesnya melompat keluar, pesawat berputar di atasnya
+    const g = kumpul(kotak(1.9, 2.1, 1.15, W.biru, 0, 0, 0, 0.26), kotak(1.5, 0.45, 0.8, W.biru, 0, 1.08, 0, 0.18), tabung(0.27, 0.3, 0.34, W.biru, -0.48, 1.38, 0), kotak(1.96, 0.95, 1.21, W.putih, 0, -0.12, 0, 0.1));
+    const gagang = jala(new THREE.TorusGeometry(0.36, 0.11, 18, 40, Math.PI), W.biru, 0.3, 1.25, 0); g.add(gagang);
+    const merek = huruf('HG', 0.56, 1.1, 0.1, W.malam); merek.position.set(0, -0.12, 0.64); g.add(merek);
+    g.position.set(-1.05, 0.02, 0); sc.add(g);
+    const lekuk = [[0, .46], [.07, .3], [.19, .08], [.24, -.08], [.2, -.24], [.1, -.33], [0, -.35]].map(([x, y]) => new THREE.Vector2(x, y));
+    const tetes = [...Array(5)].map(() => { const d = jala(new THREE.LatheGeometry(lekuk, 40), new THREE.MeshPhysicalMaterial({ color: W.kuning, roughness: 0.16, clearcoat: 1, side: THREE.DoubleSide })); sc.add(d); return d; });
+    const badan = jala(new THREE.CapsuleGeometry(0.24, 1.15, 14, 32), W.putih); badan.rotation.z = Math.PI / 2;
+    const pesawat = kumpul(badan, kotak(0.46, 0.08, 1.9, W.merah, 0, -0.03, 0, 0.04), kotak(0.26, 0.07, 0.8, W.merah, -0.66, 0.06, 0, 0.03), kotak(0.3, 0.5, 0.08, W.merah, -0.68, 0.3, 0, 0.03), kotak(0.16, 0.13, 0.36, W.malam, 0.58, 0.1, 0, 0.05));
+    sc.add(pesawat);
+    const b2 = kumpul(balon(1.45, 0.85, W.malam)), rp = huruf('Rp', 0.5, 0.85, 0.1, W.kuning); rp.position.set(0, 0.17, 0.2); b2.add(rp); b2.position.set(1.75, 0.3, 0.7); sc.add(b2);
     return (t) => {
-      g.rotation.y = 0.35 * Math.sin(t / 4 * TAU);
-      asap.forEach((b, i) => { const p = (t / 4 * 2 + i / 7) % 1; b.position.set(-0.75 + Math.sin(p * 7 + i * 2.1) * 0.24 + (i % 3 - 1) * 0.28, 1.15 + p * 1.7, 0); b.scale.setScalar(0.5 + p * 0.95); b.material.opacity = Math.sin(p * Math.PI) * 0.75; });
-      a.scale.setScalar(Math.max(0.01, naikTurun(t, 0.1, 0.7, 3.6, 3.95))); titik.forEach((b, i) => { b.position.y = Math.max(0, Math.sin((t * 1.5 - i * 0.16) * TAU)) * 0.18; });
-      b2.scale.setScalar(Math.max(0.01, naikTurun(t, 1.9, 2.5, 3.6, 3.95)));
+      const u = t / 4;
+      g.rotation.set(0, 0.32 + 0.22 * Math.sin(u * TAU), 0.035 * Math.sin(u * TAU * 2));
+      tetes.forEach((d, i) => { const p = (u * 2 + i / 5) % 1; d.position.set(-1.45 + p * 2.3, 1.55 + Math.sin(p * Math.PI) * 0.95 - p * 2.1, 0.45 + p * 0.5); d.rotation.z = -Math.PI * 0.9 * halus(p) + 0.3; d.scale.setScalar(Math.max(0.01, Math.min(pegas(p / 0.2), 1 - halus((p - 0.82) / 0.18))) * 0.8); });
+      const s = u * TAU, r = 1.9; pesawat.position.set(0.35 + r * Math.cos(s), 2.3 + 0.16 * Math.sin(s * 2), -0.3 + 0.85 * Math.sin(s));
+      pesawat.rotation.set(0, Math.atan2(-0.85 * Math.cos(s), -r * Math.sin(s)), 0); pesawat.rotateX(0.28); pesawat.scale.setScalar(0.82);
+      b2.scale.setScalar(Math.max(0.01, naikTurun(t, 1.5, 2.1, 3.6, 3.95))); b2.visible = b2.scale.x > 0.02;
     };
   } },
   wajah: { latar: W.ungu, buat(sc) {
